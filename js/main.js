@@ -12,7 +12,9 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const pref = (() => { try { return localStorage.getItem('vc-motion'); } catch (_) { return null; } })();
 const osReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const forced = /[?&]motion\b/.test(location.search);
-const reduce = !forced && (pref === 'off' || (osReduce && pref !== 'on'));
+// CONCEPT PREVIEW ONLY: motion is on unless switched off in the footer, so the design is reviewed as
+// intended. Before launch restore: pref === 'off' || (osReduce && pref !== 'on')
+const reduce = !forced && pref === 'off';
 if (reduce) root.classList.add('reduced');
 const small = innerWidth < 860 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 // Lenis smooths wheel and keyboard scrolling, so the timeline and the docked drone move as one
@@ -142,6 +144,18 @@ $$('[data-motion-toggle]').forEach((b) => {
   b.addEventListener('click', () => setMotion(reduce));
 });
 
+/* ---------- hero: what the drone is filming now ---------- */
+const nowWord = $('#now-word');
+if (nowWord && !reduce) {
+  const words = nowWord.dataset.words.split('|');
+  let k = 0;
+  setInterval(() => {
+    if (document.hidden || scrollY > innerHeight) return;
+    nowWord.classList.add('out');
+    setTimeout(() => { nowWord.textContent = words[k = (k + 1) % words.length]; nowWord.classList.remove('out'); }, 320);
+  }, 2400);
+}
+
 /* ---------- contact: two audiences ---------- */
 const pathInputs = $$('input[name="path"]');
 const sendLabel = $('[data-send-label]');
@@ -160,7 +174,7 @@ function applyPath() {
       else f.removeAttribute('required');
     });
   });
-  if (sendLabel) sendLabel.textContent = picked === 'operator' ? 'Apply to the Network' : 'Send Enquiry';
+  if (sendLabel) sendLabel.textContent = picked === 'operator' ? 'Apply to the Network' : 'Send the Brief';
 }
 pathInputs.forEach((i) => i.addEventListener('change', applyPath));
 applyPath();
@@ -184,6 +198,7 @@ enquiry.addEventListener('close', () => { if (lenis) lenis.start(); });
 $$('[data-enquire]').forEach((a) => a.addEventListener('click', (e) => {
   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
+  if (a.dataset.film) $('#f-type').value = a.dataset.film;      // a world tile picks its own film type
   openEnquiry(a.dataset.enquire);
 }));
 $$('[data-enquiry-close]', enquiry).forEach((b) => b.addEventListener('click', () => enquiry.close()));
@@ -247,7 +262,7 @@ document.addEventListener('click', (e) => {
 /* ---------- layout metrics + timeline ---------- */
 const intro = $('#intro'), flight = $('#flight');
 const chapters = $$('.chapter');
-const hudAlt = $('#hud-alt'), hudDist = $('#hud-dist'), railFill = $('#rail-fill'), shutter = $('#shutter');
+const hudAlt = $('#hud-alt'), hudDist = $('#hud-dist');
 const canvas = $('#gl');
 const light = $('#perspective'), lightLast = $('#process');
 const progress = $('#progress-fill');
@@ -362,7 +377,7 @@ function measureEscort() {
     for (let n; (n = tw.nextNode());) rects(n).forEach((r) => add(r, 3));
     // logo cells count whole: the lazy logos inside measure 0x0 until they load
     if (!phone) $$('.bigword', s).forEach((el) => add(el.getBoundingClientRect(), 3));
-    $$('img,svg,.card,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
+    $$('img,svg,.card,.world,.also li,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
   }
   // the case-study image is sticky, so it can be anywhere down its column
   const shot = $('.study-shot');
@@ -575,7 +590,7 @@ function lightMix(y) {
   const left = (lightBottom - y) / vh;        // 0 as the block's bottom clears the top of the screen
   return smooth(Math.min(clamp((entered - 0.3) / 0.38), clamp((left - 0.04) / 0.26)));
 }
-const windows = [[0.03, 0.34, false], [0.38, 0.68, false], [0.72, 1.0, true]];
+const windows = [[0.12, 0.9, true]];   // one chapter, held as the section leaves
 function chapterOpacity(f, [a, b, hold]) {
   const x = (f - a) / (b - a);
   const inn = smooth(clamp(x / 0.22));
@@ -611,17 +626,7 @@ function updateDom(T, y) {
   const alt = String(Math.round(lerp(118, 64, inFlight))).padStart(3, '0'), dist = String(Math.round(lerp(640, 0, inFlight))).padStart(3, '0');
   if (hudAlt.textContent !== alt) hudAlt.textContent = alt;
   if (hudDist.textContent !== dist) hudDist.textContent = dist;
-  railFill.style.transform = `scaleY(${inFlight.toFixed(3)})`;
-  // the click
-  if (f > 0.94 && !fired) { fired = true; fireShutter(); } else if (f < 0.88) fired = false;
 }
-let fired = false;
-function fireShutter() {
-  if (reduce) return;
-  if (sound) sound.click();
-  shutter.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.1 }, { opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' });
-}
-
 /* ---------- sound: off until asked for ---------- */
 const soundBtn = $('#sound-btn');
 let sound = null, soundP = null, audioCtx = null;
@@ -799,6 +804,9 @@ mountGround($('#contact .ground'), {
 });
 whenNear($('#process .plan'), () => import('./backdrops.js').then((m) => m.flightPlan($('#process'), $('#process .plan'), { reduce })));
 whenNear($('#partner .map'), () => import('./backdrops.js').then((m) => m.cityNetwork($('#partner'), $('#partner .map'), { reduce })));
+
+// What We Film: six live miniature worlds behind the grid
+whenNear($('#worlds'), () => import('./worlds.js').then((w) => w.createWorlds($('#worlds'), $$('.world'), { reduce, small })));
 
 /* ---------- sky layer and shadow, behind and under the drone once it flies in front ---------- */
 const skyEl = $('#sky'), shadowEl = $('#drone-shadow');
