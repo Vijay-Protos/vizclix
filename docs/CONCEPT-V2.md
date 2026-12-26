@@ -17,3 +17,22 @@ six-tile live 3D grid of what we film (`js/worlds.js`).
    not hold. Opened straight from this branch, project images and videos are missing.
 5. **Contact details.** Confirm the `info@vizclix.com` mailbox works, and set the same
    email and Instagram address in the CMS.
+6. **Film media.** `assets/films/` (reel, six world films, posters, comparison pictures,
+   about 34 MB) is ignored by git because this repository is public. Before going live it
+   needs a home the build can download from, the same way as `assets/cms/`.
+7. **Footage permission.** The films use past project shoots. Confirm each one may be shown
+   publicly before release. No developer is named in the captions.
+8. **Typical pack.** The "1 film, 5 cuts, 20 stills" figures need the owner's confirmation.
+
+## The deeper layer
+
+- **Showreel** and **raw to final slider** in the Work section (`js/films.js`).
+- **Film pages.** Each world tile opens its own page inside a dialog, linkable as
+  `#film-logistics`, `#film-industry`, `#film-corporate`, `#film-estate`, `#film-ad`,
+  `#film-future`. These are not separate pages for search engines yet; that comes with the
+  build update.
+- **Fly it yourself** (`js/flight.js`): any world at drone height, eight gates, a clock.
+  Loaded only when opened. With no steering the drone finds the gates by itself.
+- **What is real.** Logistics and industry use real flights over Mumbai roads, rail and
+  industrial areas, not a client's yard or plant. Corporate and future include CGI, and
+  the captions say so. Replace with real yard and plant shoots when they exist.

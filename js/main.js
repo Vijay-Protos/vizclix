@@ -1,5 +1,6 @@
 // VizClix — page choreography. One damped scroll value drives the 3D world and every scroll-linked text.
 import { track } from './analytics.js';
+import { mountFilms } from './films.js';
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -194,7 +195,7 @@ function openEnquiry(path) {
   enquiry.showModal();
   track('enquiry_open', { enquiry_path: path === 'operator' ? 'operator' : 'shoot' });
 }
-enquiry.addEventListener('close', () => { if (lenis) lenis.start(); });
+enquiry.addEventListener('close', () => { if (lenis && !$('#film').open && !$('#fly').open) lenis.start(); });
 $$('[data-enquire]').forEach((a) => a.addEventListener('click', (e) => {
   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
@@ -377,7 +378,7 @@ function measureEscort() {
     for (let n; (n = tw.nextNode());) rects(n).forEach((r) => add(r, 3));
     // logo cells count whole: the lazy logos inside measure 0x0 until they load
     if (!phone) $$('.bigword', s).forEach((el) => add(el.getBoundingClientRect(), 3));
-    $$('img,svg,.card,.world,.also li,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
+    $$('img,svg,.card,.world,.reel,.cmp-stage,.cmp-tabs button,.also li,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
   }
   // the case-study image is sticky, so it can be anywhere down its column
   const shot = $('.study-shot');
@@ -396,7 +397,7 @@ function measureEscort() {
     for (const o of obs) if (o[0] < r && o[2] > l && o[1] < b && o[3] > t) return false;
     return true;
   };
-  docks = $$('.sec-head .h2, .more .link-arrow, .study-block .link-arrow, .contact-actions .cta').map((el) => {
+  docks = $$('.sec-head .h2, .more .link-arrow:not(.fly-open), .study-block .link-arrow, .contact-actions .cta').map((el) => {
     const lines = (el.matches('.h2') ? rects(el) : [el.getBoundingClientRect()])
       .filter((r) => r.width > 1).map((r) => [r.left, r.top + sy, r.right, r.bottom + sy]);
     if (!lines.length) return null;
@@ -806,7 +807,12 @@ whenNear($('#process .plan'), () => import('./backdrops.js').then((m) => m.fligh
 whenNear($('#partner .map'), () => import('./backdrops.js').then((m) => m.cityNetwork($('#partner'), $('#partner .map'), { reduce })));
 
 // What We Film: six live miniature worlds behind the grid
-whenNear($('#worlds'), () => import('./worlds.js').then((w) => w.createWorlds($('#worlds'), $$('.world'), { reduce, small })));
+let worldsLayer = null, covered = false, coverT = 0;
+whenNear($('#worlds'), () => import('./worlds.js').then((w) => (worldsLayer = w.createWorlds($('#worlds'), $$('.world'), { reduce, small }))));
+// while a film page or the flight covers the page, the page behind it stops scrolling, then stops drawing
+mountFilms({ reduce, small, worlds: () => worldsLayer,
+  pause() { if (lenis) lenis.stop(); clearTimeout(coverT); coverT = setTimeout(() => { covered = true; }, 1800); },
+  resume() { clearTimeout(coverT); covered = false; if (lenis) lenis.start(); } });
 
 /* ---------- sky layer and shadow, behind and under the drone once it flies in front ---------- */
 const skyEl = $('#sky'), shadowEl = $('#drone-shadow');
@@ -825,6 +831,7 @@ function paintSky([top, mid, foot], d) {
 let cur = scrollY, last = performance.now(), time = 0, frames = 0, slow = 0, dprDropped = false, landed = false;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  if (covered) { requestAnimationFrame(loop); return; }
   if (lenis) lenis.raf(now);
   const y = scrollY;
   // Lenis already smooths the scroll; this only softens touch flicks and jumps

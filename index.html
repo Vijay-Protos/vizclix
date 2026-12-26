@@ -117,7 +117,7 @@
       <h1 class="h1" data-split>Some Stories Need <b class="em">Altitude</b><span class="dot">.</span></h1>
       <div class="actions">
         <a href="#contact" class="cta cta-solid" data-enquire="shoot">Plan a Flight <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="#work" class="cta cta-line">See the Work <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a href="#reel" class="cta cta-line">Watch the Reel <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
     <div class="hero-foot">
@@ -160,6 +160,11 @@
       <h2 class="h2">Built to Be <b class="em">Seen From Above</b><span class="dot">.</span></h2>
       <p class="body">From Polycrayons, our parent studio.</p>
     </div>
+    <figure class="reel" id="reel">
+      <video muted loop playsinline preload="none" poster="assets/films/reel.jpg" data-src="assets/films/reel.mp4" aria-label="Showreel: aerial shots of Mumbai and Thane, with towers added in CGI"></video>
+      <button type="button"><i aria-hidden="true"></i><span class="reel-word">Play Reel</span></button>
+      <figcaption class="mono">Showreel · Real flight + CGI</figcaption>
+    </figure>
     <div class="cards">
       <a href="https://polycrayons.com/portfolio/purva-clermont" rel="noopener" class="card c1" data-video="assets/cms/purva-clermont.mp4">
         <img class="art" src="assets/cms/purva-clermont.jpg" alt="Purva Clermont towers seen from the air among green hills." loading="lazy" decoding="async">
@@ -186,6 +191,17 @@
         <span class="ph mono">3D Walkthrough · Polycrayons</span>
         <div class="meta"><span class="slash">/ Commercial</span><h3>Bansal One<span class="dot">.</span></h3><span class="loc mono">Bhopal</span></div><span class="num mono">05</span>
       </a>
+    </div>
+    <div class="cmp" id="compare">
+      <div class="cmp-head"><h3>Drag. <b class="em">Raw to Final</b><span class="dot">.</span></h3>
+        <div class="cmp-tabs" role="group" aria-label="Choose a shot"><button type="button" aria-pressed="true">Skyline</button><button type="button" aria-pressed="false">Tower</button><button type="button" aria-pressed="false">Grade</button></div></div>
+      <div class="cmp-stage">
+        <div class="cmp-set"><img src="assets/films/cmp-skyline-final.jpg" width="1600" height="900" alt="A finished residential tower placed into a real drone shot of Mira Road." loading="lazy" decoding="async"><img class="top" src="assets/films/cmp-skyline-raw.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="tag mono l">What we flew</span><span class="tag mono r">What we delivered</span></div>
+        <div class="cmp-set" hidden><img src="assets/films/cmp-tower-final.jpg" width="1600" height="900" alt="A finished office tower placed into a real drone shot of Wagle Estate, Thane." loading="lazy" decoding="async"><img class="top" src="assets/films/cmp-tower-raw.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="tag mono l">The site</span><span class="tag mono r">The tower</span></div>
+        <div class="cmp-set" hidden><img src="assets/films/cmp-grade-final.jpg" width="1600" height="900" alt="A colour-graded drone frame of a Mumbai suburb with a metro station." loading="lazy" decoding="async"><img class="top" src="assets/films/cmp-grade-raw.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="tag mono l">Off the camera</span><span class="tag mono r">Off our desk</span></div>
+        <span class="cmp-bar" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal the final picture">
+      </div>
     </div>
     <p class="more"><a href="https://www.instagram.com/vizclixfilms" rel="noopener" class="link-arrow">More on Instagram <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
   </div>
@@ -241,41 +257,41 @@
     <div class="sec-head">
       <span class="idx">/ 06<span class="slate" aria-hidden="true"><span>Scene 06</span><span>06:24 · Sunrise</span><span>Alt 060 m</span></span></span>
       <h2 class="h2">Six Worlds. <b class="em">One Eye in the Sky</b><span class="dot">.</span></h2>
-      <p class="body">Pick yours to start a brief.</p>
+      <p class="body">Pick one. Fly in.</p>
     </div>
     <div class="worlds">
       <canvas id="worlds" aria-hidden="true"></canvas>
-      <a href="#contact" class="world w-a" data-world="estate" data-enquire="shoot" data-film="Real estate project">
+      <a href="#film-estate" class="world w-a" data-world="estate">
         <span class="w-hud mono" aria-hidden="true"><span>01</span><span>Alt 090 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Real Estate Showcase</h3><p class="w-line">The project, the plot, the view it sells.</p></div>
         <span class="w-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
-      <a href="#contact" class="world w-b" data-world="ad" data-enquire="shoot" data-film="Ad film">
+      <a href="#film-ad" class="world w-b" data-world="ad">
         <span class="w-hud mono" aria-hidden="true"><span>02</span><span>Alt 012 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Ad Films</h3><p class="w-line">Speed, scale and story from the sky.</p></div>
         <span class="w-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
-      <a href="#contact" class="world w-c" data-world="logistics" data-enquire="shoot" data-film="Logistics hub">
+      <a href="#film-logistics" class="world w-c" data-world="logistics">
         <span class="w-hud mono" aria-hidden="true"><span>03</span><span>Alt 070 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Logistics Hubs</h3><p class="w-line">Yards, docks and fleets in one move.</p></div>
         <span class="w-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
-      <a href="#contact" class="world w-c" data-world="industry" data-enquire="shoot" data-film="Industry / plant">
+      <a href="#film-industry" class="world w-c" data-world="industry">
         <span class="w-hud mono" aria-hidden="true"><span>04</span><span>Alt 060 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Industry &amp; Plants</h3><p class="w-line">Heavy work, beautifully lit.</p></div>
         <span class="w-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
-      <a href="#contact" class="world w-c day" data-world="corporate" data-enquire="shoot" data-film="Corporate film">
+      <a href="#film-corporate" class="world w-c day" data-world="corporate">
         <span class="w-hud mono" aria-hidden="true"><span>05</span><span>Alt 080 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Corporate Films</h3><p class="w-line">Your campus at its true size.</p></div>
         <span class="w-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
-      <a href="#contact" class="world w-f" data-world="future" data-enquire="shoot" data-film="Future city concept">
+      <a href="#film-future" class="world w-f" data-world="future">
         <span class="w-hud mono" aria-hidden="true"><span>06</span><span>Alt 120 m</span></span>
         <span class="w-corners" aria-hidden="true"></span>
         <div class="w-copy"><h3>Future City Concepts</h3><p class="w-line">Real flight. A skyline that isn’t built yet.</p></div>
@@ -283,7 +299,7 @@
       </a>
     </div>
     <ul class="also" aria-label="Also available"><li>Aerial Stills</li><li>Construction Progress</li><li>CGI on Real Sites</li><li>Social Cutdowns</li></ul>
-    <p class="more"><a href="#contact" class="link-arrow" data-enquire="shoot">Scope Your Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+    <p class="more"><button type="button" class="link-arrow fly-open" data-fly="future">Fly It Yourself <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></p>
   </div>
 </section>
 
@@ -398,6 +414,165 @@
     </div>
   </div>
 </footer>
+
+<!-- film pages: a world tile opens into one of these (js/films.js); each has its own address, #film-<name> -->
+<dialog class="film" id="film" tabindex="-1" data-lenis-prevent>
+  <button type="button" class="enquiry-close film-close" data-film-close aria-label="Back to the site"><i aria-hidden="true"></i></button>
+    <article class="fp" data-film="estate" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-estate.jpg" data-src="assets/films/film-estate.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 01</p>
+          <h2 id="fp-estate">Real Estate Showcase<span class="dot">.</span></h2>
+          <p class="fp-line">Sell the view before the visit.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Real estate project">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="estate">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">Real flight + CGI · Mumbai · Polycrayons</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="22" y="76" width="52" height="48"/><rect x="170" y="36" width="30" height="88"/><rect x="206" y="54" width="26" height="70"/></g><path class="fl" d="M30 116C70 60 96 40 150 24"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M30 116C70 60 96 40 150 24"/></circle></svg><h4>The Reveal</h4><p>Clear the rooftops. Find the tower.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="108" y="34" width="28" height="90"/><rect x="142" y="56" width="26" height="68"/></g><path class="fl" d="M206 118C222 90 222 50 206 20"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M206 118C222 90 222 50 206 20"/></circle></svg><h4>Floor by Floor</h4><p>The view each home will wake up to.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="118" y="56" width="44" height="38"/></g><path class="fl" d="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/></circle></svg><h4>Golden Orbit</h4><p>One slow circle at last light.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="ad"><span class="slash">/ Next world</span><span class="fp-next-t">Ad Films <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+    <article class="fp" data-film="ad" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-ad.jpg" data-src="assets/films/film-ad.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 02</p>
+          <h2 id="fp-ad">Ad Films<span class="dot">.</span></h2>
+          <p class="fp-line">Product, place and drama. One take.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Ad film">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="ad">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">Real shoot · Residential tower, Mumbai · Polycrayons</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="rd" d="M14 98C80 98 110 62 160 62S230 84 266 84"/><rect x="150" y="54" width="22" height="12"/></g><path class="fl" d="M22 70C78 70 104 34 154 34S226 56 258 56"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M22 70C78 70 104 34 154 34S226 56 258 56"/></circle></svg><h4>The Chase</h4><p>Low, fast and level with the hero.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="70" y="40" width="60" height="60"/><rect x="146" y="40" width="64" height="26"/><rect x="146" y="74" width="64" height="26"/></g><path class="fl" d="M140 128V14"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 128V14"/></circle></svg><h4>Top Shot</h4><p>Straight down. Pure graphic.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="40" y="48" width="56" height="76"/><rect x="184" y="48" width="56" height="76"/></g><path class="fl" d="M18 104C80 104 110 88 140 88S210 74 262 60"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M18 104C80 104 110 88 140 88S210 74 262 60"/></circle></svg><h4>Fly-Through</h4><p>In one door, out the other.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="logistics"><span class="slash">/ Next world</span><span class="fp-next-t">Logistics Hubs <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+    <article class="fp" data-film="logistics" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-logistics.jpg" data-src="assets/films/film-logistics.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 03</p>
+          <h2 id="fp-logistics">Logistics Hubs<span class="dot">.</span></h2>
+          <p class="fp-line">Show the whole network move.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Logistics hub">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="logistics">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">Real flight · Highway, rail and river, Mumbai region</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="50" y="46" width="40" height="58"/><rect x="102" y="46" width="40" height="58"/><rect x="154" y="46" width="40" height="58"/><rect x="206" y="46" width="30" height="58"/></g><path class="fl" d="M18 26C80 14 190 14 262 26"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M18 26C80 14 190 14 262 26"/></circle></svg><h4>Yard Sweep</h4><p>Every bay in one pass.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="60" y="64" width="70" height="60"/><rect x="150" y="64" width="70" height="60"/></g><path class="fl" d="M20 34C70 30 118 60 140 96S196 44 262 30"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M20 34C70 30 118 60 140 96S196 44 262 30"/></circle></svg><h4>Dock Run</h4><p>Gate to dock to dispatch.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="rd" d="M14 98C80 98 110 62 160 62S230 84 266 84"/><rect x="150" y="54" width="22" height="12"/></g><path class="fl" d="M22 70C78 70 104 34 154 34S226 56 258 56"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M22 70C78 70 104 34 154 34S226 56 258 56"/></circle></svg><h4>Fleet Follow</h4><p>On the road with your trucks.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="industry"><span class="slash">/ Next world</span><span class="fp-next-t">Industry &amp; Plants <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+    <article class="fp" data-film="industry" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-industry.jpg" data-src="assets/films/film-industry.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 04</p>
+          <h2 id="fp-industry">Industry &amp; Plants<span class="dot">.</span></h2>
+          <p class="fp-line">Scale you can feel.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Industry / plant">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="industry">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">Real flight · Wagle Estate, Thane, and Mumbai region</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="108" y="34" width="28" height="90"/><rect x="142" y="56" width="26" height="68"/></g><path class="fl" d="M206 118C222 90 222 50 206 20"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M206 118C222 90 222 50 206 20"/></circle></svg><h4>Stack Rise</h4><p>Ground to skyline in one climb.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="50" y="46" width="40" height="58"/><rect x="102" y="46" width="40" height="58"/><rect x="154" y="46" width="40" height="58"/><rect x="206" y="46" width="30" height="58"/></g><path class="fl" d="M18 26C80 14 190 14 262 26"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M18 26C80 14 190 14 262 26"/></circle></svg><h4>Roofline Track</h4><p>The full length of the line.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="118" y="56" width="44" height="38"/></g><path class="fl" d="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/></circle></svg><h4>Night Shift Orbit</h4><p>The plant, lit and working.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="corporate"><span class="slash">/ Next world</span><span class="fp-next-t">Corporate Films <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+    <article class="fp" data-film="corporate" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-corporate.jpg" data-src="assets/films/film-corporate.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 05</p>
+          <h2 id="fp-corporate">Corporate Films<span class="dot">.</span></h2>
+          <p class="fp-line">The company, at its true size.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Corporate film">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="corporate">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">3D film + real flight · Business parks, Thane · Polycrayons</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="176" y="30" width="40" height="94"/><rect x="222" y="60" width="28" height="64"/></g><path class="fl" d="M18 40C70 44 110 66 162 72"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M18 40C70 44 110 66 162 72"/></circle></svg><h4>The Arrival</h4><p>Down the drive to the front door.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="70" y="40" width="60" height="60"/><rect x="146" y="40" width="64" height="26"/><rect x="146" y="74" width="64" height="26"/></g><path class="fl" d="M140 128V14"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 128V14"/></circle></svg><h4>Campus Plan</h4><p>The masterplan, for real.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="118" y="56" width="44" height="38"/></g><path class="fl" d="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/></circle></svg><h4>Signature Orbit</h4><p>Your building, as a landmark.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="future"><span class="slash">/ Next world</span><span class="fp-next-t">Future City Concepts <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+    <article class="fp" data-film="future" hidden>
+      <div class="fp-hero">
+        <video muted loop playsinline preload="none" poster="assets/films/film-future.jpg" data-src="assets/films/film-future.mp4" aria-hidden="true"></video>
+        <div class="fp-title">
+          <p class="slash">/ World 06</p>
+          <h2 id="fp-future">Future City Concepts<span class="dot">.</span></h2>
+          <p class="fp-line">Real flight. A skyline that isn’t built yet.</p>
+          <div class="actions"><a href="#contact" class="cta cta-solid" data-enquire="shoot" data-film="Future city concept">Plan This Film <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a><button type="button" class="cta cta-line" data-fly="future">Fly This World <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+        </div>
+        <p class="fp-cap mono">CGI on real flight · Thane, Mira Road and South Mumbai · Polycrayons</p>
+      </div>
+      <div class="fp-body">
+        <h3>Three <b class="em">Moves</b><span class="dot">.</span></h3>
+        <ol class="fp-moves">
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="176" y="30" width="40" height="94"/><rect x="222" y="60" width="28" height="64"/></g><path class="fl" d="M18 40C70 44 110 66 162 72"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M18 40C70 44 110 66 162 72"/></circle></svg><h4>Locked Path</h4><p>We fly the site and log the line.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><path class="gr" d="M14 124H266"/><rect x="108" y="34" width="28" height="90"/><rect x="142" y="56" width="26" height="68"/></g><path class="fl" d="M206 118C222 90 222 50 206 20"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M206 118C222 90 222 50 206 20"/></circle></svg><h4>It Builds</h4><p>Your design grows on the plot.</p></li>
+          <li><svg class="mv" viewBox="0 0 280 140" aria-hidden="true"><g class="sb"><rect x="118" y="56" width="44" height="38"/></g><path class="fl" d="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/><circle class="dr" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M140 22C214 22 236 54 236 76S206 130 140 130 44 100 44 76 66 22 140 22Z"/></circle></svg><h4>Day to Night</h4><p>Same orbit. New city.</p></li>
+        </ol>
+        <h3>What You <b class="em">Get</b><span class="dot">.</span></h3>
+        <ul class="fp-pack"><li><b>1</b><span>Main film</span></li><li><b>5</b><span>Social cuts</span></li><li><b>20</b><span>Aerial stills</span></li></ul>
+        <p class="fp-note">A typical pack. Yours is scoped to the site.</p>
+        <button type="button" class="fp-next" data-film-next="estate"><span class="slash">/ Next world</span><span class="fp-next-t">Real Estate Showcase <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+      </div>
+    </article>
+</dialog>
+
+<!-- fly it yourself (js/flight.js) -->
+<dialog class="fly" id="fly" aria-label="Fly it yourself" data-lenis-prevent>
+  <canvas tabindex="0" aria-label="A 3D city. Steer the drone with the arrow keys and pass through eight gates."></canvas>
+  <div class="fly-hud mono" aria-hidden="true"><span>Gate <b class="fly-gate">0 / 8</b></span><span>Time <b class="fly-time">0.0 s</b></span><span>Alt <b class="fly-alt">000 m</b></span></div>
+  <button type="button" class="enquiry-close film-close" data-fly-close aria-label="Land and close"><i aria-hidden="true"></i></button>
+  <span class="fly-turn l" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="fly-turn r" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  <p class="fly-help"><b>Eight gates. Your drone.</b><span class="for-mouse">Click to take off. Move the mouse to steer, hold to go faster. Arrow keys work too.</span><span class="for-touch">Touch to take off. Drag to steer. Second finger for speed.</span></p>
+  <div class="fly-end" hidden><p class="slash">/ Landed</p><p class="fly-score"><span class="fly-result">0</span> s</p><div class="actions"><button type="button" class="cta cta-solid fly-again">Fly Again</button><a href="#contact" class="cta cta-line" data-enquire="shoot">Now Plan a Real One <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div>
+</dialog>
 
 <!-- enquiry popup: every quote and apply link opens it; posts to the CMS (endpoint set at build) -->
 <dialog class="enquiry" id="enquiry" aria-labelledby="enquiry-title" data-lenis-prevent>

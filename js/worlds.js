@@ -221,43 +221,46 @@ function traffic(k, n, place) {
   }
 }
 
+/* ---------- a world as a scene (shared with js/flight.js) ---------- */
+const geos = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 20).translate(0, 0.5, 0), cone: new THREE.ConeGeometry(0.5, 1, 8).translate(0, 0.5, 0) };
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3();
+const setAt = (mesh, i, it) => mesh.setMatrixAt(i, m4.compose(p.set(it.x, it.y, it.z), q.setFromAxisAngle(up, it.ry), s.set(it.w, it.h, it.d)));
+export function buildWorld(key, { reduce = false, n = 0 } = {}) {
+  const spec = WORLDS[key], kit = new Kit();
+  kit.box(0, -0.4, 0, spec.r * 2.6, 0.4, spec.r * 2.6, spec.ground);
+  spec.make(kit);
+  kit.moves.forEach((f) => f(n * 7));
+  const lin = (c) => new THREE.Color(c);
+  const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: {
+    uRise: { value: reduce ? 1 : 0 }, uSky: { value: lin(spec.sky) }, uSun: { value: lin(spec.sun[0]).multiplyScalar(spec.sun[1]) }, uAmb: { value: lin(spec.amb).multiplyScalar(1.5) },
+    uDir: { value: new THREE.Vector3(0.55, 0.62, 0.56).normalize() }, uWin: { value: lin(spec.win) }, uR: { value: spec.r },
+  } });
+  const scene = new THREE.Scene(), meshes = [];
+  for (const kind in kit.items) {
+    const items = kit.items[kind]; if (!items.length) continue;
+    const g = geos[kind].clone(), col = new Float32Array(items.length * 3), opt = new Float32Array(items.length * 3), c = new THREE.Color();
+    items.forEach((it, i) => { c.set(it.col).toArray(col, i * 3); opt.set([it.lit, it.glow, clamp(Math.hypot(it.x, it.z) / spec.r)], i * 3); });
+    g.setAttribute('aCol', new THREE.InstancedBufferAttribute(col, 3)); g.setAttribute('aOpt', new THREE.InstancedBufferAttribute(opt, 3));
+    const mesh = new THREE.InstancedMesh(g, mat, items.length); mesh.frustumCulled = false;
+    items.forEach((it, i) => setAt(mesh, i, it));
+    scene.add(mesh); meshes.push([mesh, items]);
+  }
+  // what actually moves: compare two moments once, then only those matrices are rewritten
+  const snap = () => meshes.map(([, items]) => items.map((it) => `${it.x},${it.y},${it.z}`));
+  const a = snap(); kit.moves.forEach((f) => f(n * 7 + 1.3)); const b = snap();
+  const live = meshes.map(([mesh, items], k) => [mesh, items, items.map((_, i) => i).filter((i) => a[k][i] !== b[k][i])]);
+  const write = () => { for (const [mesh, items, ids] of live) { if (!ids.length) continue; for (const i of ids) setAt(mesh, i, items[i]); mesh.instanceMatrix.needsUpdate = true; } };
+  return { key, spec, kit, mat, scene, write, dv: 0, cam: new THREE.PerspectiveCamera(30, 1, 0.5, 120), sky: new THREE.Color(spec.sky), near: 0, rise: reduce ? 1 : 0, t: n * 7, fx: 0, fz: 0 };
+  }
+
 /* ---------- the renderer: one canvas, one window per tile ---------- */
 export function createWorlds(canvas, tiles, { reduce = false, small = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0, 0);
-  const geos = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 20).translate(0, 0.5, 0), cone: new THREE.ConeGeometry(0.5, 1, 8).translate(0, 0.5, 0) };
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3();
-  const setAt = (mesh, i, it) => mesh.setMatrixAt(i, m4.compose(p.set(it.x, it.y, it.z), q.setFromAxisAngle(up, it.ry), s.set(it.w, it.h, it.d)));
-
-  const list = tiles.map((tile, n) => {
-    const spec = WORLDS[tile.dataset.world], kit = new Kit();
-    kit.box(0, -0.4, 0, spec.r * 2.6, 0.4, spec.r * 2.6, spec.ground);
-    spec.make(kit);
-    kit.moves.forEach((f) => f(n * 7));
-    const lin = (c) => new THREE.Color(c);
-    const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: {
-      uRise: { value: reduce ? 1 : 0 }, uSky: { value: lin(spec.sky) }, uSun: { value: lin(spec.sun[0]).multiplyScalar(spec.sun[1]) }, uAmb: { value: lin(spec.amb).multiplyScalar(1.5) },
-      uDir: { value: new THREE.Vector3(0.55, 0.62, 0.56).normalize() }, uWin: { value: lin(spec.win) }, uR: { value: spec.r },
-    } });
-    const scene = new THREE.Scene(), meshes = [];
-    for (const kind in kit.items) {
-      const items = kit.items[kind]; if (!items.length) continue;
-      const g = geos[kind].clone(), col = new Float32Array(items.length * 3), opt = new Float32Array(items.length * 3), c = new THREE.Color();
-      items.forEach((it, i) => { c.set(it.col).toArray(col, i * 3); opt.set([it.lit, it.glow, clamp(Math.hypot(it.x, it.z) / spec.r)], i * 3); });
-      g.setAttribute('aCol', new THREE.InstancedBufferAttribute(col, 3)); g.setAttribute('aOpt', new THREE.InstancedBufferAttribute(opt, 3));
-      const mesh = new THREE.InstancedMesh(g, mat, items.length); mesh.frustumCulled = false;
-      items.forEach((it, i) => setAt(mesh, i, it));
-      scene.add(mesh); meshes.push([mesh, items]);
-    }
-    // what actually moves: compare two moments once, then only those matrices are rewritten
-    const snap = () => meshes.map(([, items]) => items.map((it) => `${it.x},${it.y},${it.z}`));
-    const a = snap(); kit.moves.forEach((f) => f(n * 7 + 1.3)); const b = snap();
-    const live = meshes.map(([mesh, items], k) => [mesh, items, items.map((_, i) => i).filter((i) => a[k][i] !== b[k][i])]);
-    return { tile, spec, kit, mat, scene, live, cam: new THREE.PerspectiveCamera(30, 1, 0.5, 120), sky: new THREE.Color(spec.sky), near: 0, rise: reduce ? 1 : 0, t: n * 7, fx: 0, fz: 0 };
-  });
+  const list = tiles.map((tile, n) => ({ tile, ...buildWorld(tile.dataset.world, { reduce, n }) }));
 
   const touch = matchMedia('(hover: none)').matches;
-  let hot = null;
+  let hot = null, diving = null;
   for (const w of list) {
     w.tile.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') hot = w; });
     w.tile.addEventListener('pointerleave', () => { if (hot === w) hot = null; });
@@ -290,11 +293,12 @@ export function createWorlds(canvas, tiles, { reduce = false, small = false } = 
         w.near += ((hot === w ? 1 : 0) - w.near) * (1 - Math.exp(-step * 3));
         if (r.top < vh * 0.82) w.rise = Math.min(1, w.rise + step / 1.7);
         w.kit.moves.forEach((f) => f(w.t));
-        for (const [mesh, items, ids] of w.live) { if (!ids.length) continue; for (const i of ids) setAt(mesh, i, items[i]); mesh.instanceMatrix.needsUpdate = true; }
+        w.write();
+        w.dv += ((diving === w.key ? 1 : 0) - w.dv) * (1 - Math.exp(-step * 3.4));
       }
       w.mat.uniforms.uRise.value = w.rise;
       const [az, el, dist] = w.spec.cam, asp = r.width / r.height, a = az + Math.sin(w.t * 0.09) * 0.55 * (w.spec.spin || 1) + w.near * 0.12;
-      const d = dist * (asp < 1.1 ? 1.12 : 1) * (1 - 0.22 * w.near), e = el - 0.07 * w.near;
+      const d = dist * (asp < 1.1 ? 1.12 : 1) * (1 - 0.22 * w.near) * (1 - 0.62 * w.dv), e = el - 0.07 * w.near - 0.12 * w.dv;
       const [fx, fz] = w.kit.focus || [0, 0]; w.fx += (fx - w.fx) * 0.05; w.fz += (fz - w.fz) * 0.05;
       w.cam.aspect = asp; w.cam.updateProjectionMatrix();
       w.cam.position.set(w.fx + Math.sin(a) * Math.cos(e) * d, w.spec.look + Math.sin(e) * d, w.fz + Math.cos(a) * Math.cos(e) * d);
@@ -306,5 +310,5 @@ export function createWorlds(canvas, tiles, { reduce = false, small = false } = 
     }
     if (reduce) still = true;
   }
-  return { update };
+  return { update, dive(key) { diving = key; } };
 }
