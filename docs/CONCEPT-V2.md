@@ -37,6 +37,16 @@ six-tile live 3D grid of what we film (`js/worlds.js`).
   industrial areas, not a client's yard or plant. Corporate and future include CGI, and
   the captions say so. Replace with real yard and plant shoots when they exist.
 
+## Animated logo
+
+`js/logo.js`: the X flies in as a drone, lights the letters and lands as the last one, then
+the logo moves into the header (about 3 s; about 2 s on a repeat visit in the same tab; any
+click, key, scroll or touch skips ahead). It replays in the footer, and the header X spins on
+hover. Off when motion is off. The 3D scene now builds after the logo, so first paint of the
+3D city is later than on the live site: measure mobile speed again before launch. The build
+bundles `js/`, so it must also drop or rewrite the `modulepreload` links (in `index.html`
+and `boot3D`).
+
 ## Client preview
 
 https://vizclix-preview.vercel.app/ shows this branch with its film media. It is

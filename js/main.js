@@ -1,6 +1,7 @@
 // VizClix — page choreography. One damped scroll value drives the 3D world and every scroll-linked text.
 import { track } from './analytics.js';
 import { mountFilms } from './films.js';
+import { playOpening, playOnView, hoverLogo } from './logo.js';
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -30,25 +31,38 @@ const loader = $('#loader'), loaderN = $('#loader-n'), loaderBar = $('#loader-ba
 const steps = { fonts: false };
 let shown = 0, loaderDone = false;
 const minShow = performance.now() + 500;
+// the 3D scenes are heavy to build, so they start only once the logo has finished moving
+let openDone; const opened = new Promise((r) => { openDone = r; });
+let opening = null;
 function loaderTick() {
   const goal = Object.values(steps).filter(Boolean).length / Object.keys(steps).length * 100;
   shown += (goal - shown) * 0.2;
   if (goal === 100 && shown > 99.2) shown = 100;
   loaderN.textContent = String(Math.round(shown)).padStart(3, '0');
   loaderBar.style.width = shown + '%';
-  if (shown >= 100 && performance.now() > minShow) return finishLoader();
-  if (!loaderDone) requestAnimationFrame(loaderTick);
+  if (shown >= 100 && !opening && performance.now() > minShow) return finishLoader();
+  if (shown < 100 && !loaderDone) requestAnimationFrame(loaderTick);
 }
 let introAt = 0;
 function finishLoader() {
   if (loaderDone) return;
   loaderDone = true;
-  loader.classList.add('done');
+  if (!opening) { loader.classList.add('done'); openDone(); }
   setTimeout(() => root.classList.add('ready'), 150);
+}
+const headLogo = $('.brand-logo');
+hoverLogo(headLogo);
+if (!reduce) {
+  // the full opening once per visit; quicker when the page is opened again in the same tab
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('vc-logo'); sessionStorage.setItem('vc-logo', '1'); } catch (_) { /* storage unavailable */ }
+  opening = playOpening({ loader, svg: $('.loader-logo'), target: headLogo, ready: () => shown >= 100, onLeave: finishLoader, onDone: () => setTimeout(openDone, 450),   // let the headline finish rising
+    speed: seen ? 1.6 : 1 });
+  playOnView($('.foot-logo'));
 }
 requestAnimationFrame(loaderTick);
 document.fonts.ready.then(() => { steps.fonts = true; layout(); });
-setTimeout(finishLoader, 4000); // never trap a visitor behind the loader
+setTimeout(() => (opening ? opening.end() : finishLoader()), 5500); // never trap a visitor behind the loader
 
 /* ---------- text helpers ---------- */
 function splitHeading(el) {
@@ -722,7 +736,7 @@ const night = (() => {
   let api = null, failed = false;
   // started only once the first screen has painted and the browser is idle, so building the city
   // never competes with the headline and the quote button for the first second
-  const start = () => import('./night.js')
+  const start = () => opened.then(() => import('./night.js'))
     .then(({ createNight }) => { api = createNight(plateEl, { reduce, small }); })
     .catch(() => { failed = true; });
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
@@ -740,10 +754,14 @@ const night = (() => {
 let world = null, drone = null, lastDock = null;
 async function boot3D() {
   try {
+    // downloaded during the logo, run only after it
+    for (const u of ['../vendor/three/three.module.min.js', './drone.js', './scene.js']) {
+      const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.appendChild(l);
+    }
+    await opened;
     const probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
-    const THREE = await import('three');
-    const [{ buildDrone }, { createWorld }] = await Promise.all([import('./drone.js'), import('./scene.js')]);
+    const [THREE, { buildDrone }, { createWorld }] = await Promise.all([import('three'), import('./drone.js'), import('./scene.js')]);
     drone = buildDrone(THREE);
     const saveData = (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) || false;
     const quality = small

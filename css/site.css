@@ -35,12 +35,17 @@ ol,ul{list-style:none}
 #gl{opacity:0;transition:opacity .9s var(--ease)}
 .world-on #gl{opacity:1}
 .shutter{position:fixed;inset:0;z-index:70;background:#fff;opacity:0;pointer-events:none}
-.loader{position:fixed;inset:0;z-index:120;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding-left:var(--padl);padding-right:var(--padr);transition:opacity .7s var(--ease),visibility .7s}
-.loader.done{opacity:0;visibility:hidden}
-.loader-row{display:flex;justify-content:space-between;color:var(--mist)}
-.loader-logo{display:block;height:16px;width:auto;color:var(--bone)}
-.loader-row #loader-n{color:var(--bone)}
-.loader-bar{height:1px;background:var(--line);margin-top:18px}
+.loader{position:fixed;inset:0;z-index:120;background:var(--ink);display:grid;place-items:center;padding-left:var(--padl);padding-right:var(--padr);overflow:hidden;transition:background-color .7s var(--ease)}
+.loader.leaving{background-color:rgba(10,11,13,0);pointer-events:none}
+.loader.done{visibility:hidden}
+.reduced .loader.done{opacity:0}
+.loader-logo{display:block;width:min(86%,900px);height:auto;color:var(--bone);overflow:visible;transform-origin:0 0;will-change:transform}
+.js:not(.reduced) .loader-logo:not(.live){visibility:hidden}
+.loader-row{position:absolute;left:var(--padl);right:var(--padr);bottom:calc(34px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;color:var(--bone);transition:opacity .3s}
+.loader-tag{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.landed .loader-tag,.reduced .loader-tag{opacity:.75;transform:none}
+.loader-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);transition:opacity .3s}
+.leaving .loader-row,.leaving .loader-bar{opacity:0}
 .loader-bar i{display:block;height:100%;width:0;background:var(--ember);transition:width .25s linear}
 .no-js .loader{display:none}
 
@@ -50,7 +55,14 @@ ol,ul{list-style:none}
 .bar.on-light{color:var(--ink)}
 .bar.on-light.solid{background:var(--bone);border-bottom-color:rgba(10,11,13,.14)}
 .brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:400;letter-spacing:-.01em}
-.brand-logo{display:block;height:24px;width:auto;flex:none}
+.brand-logo{display:block;height:24px;width:auto;flex:none;overflow:visible}
+.logo-flying .brand-logo{visibility:hidden}
+/* pointing at the logo: the X spins up like the drone it is */
+.brand-logo .lx{transition:transform .7s var(--ease-out)}
+.brand-logo .rotors{opacity:0;transition:opacity .3s}
+@media (hover:hover){.brand:hover .lx{transform:translateY(-5px) rotate(180deg)}.brand:hover .rotors{opacity:1}.brand:hover .rotor{animation:rotor .5s linear infinite}.brand:hover .rotor.ccw{animation-direction:reverse}}
+.brand:focus-visible .rotors{opacity:1}
+@keyframes rotor{to{transform:rotate(360deg)}}
 .brand .sep{width:5px;height:5px;background:currentColor;opacity:.5}
 .brand-sub{font-size:15px;opacity:.6}
 .bar-mid{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -349,7 +361,7 @@ details.q .a{padding:0 48px 30px 0;color:#B4B8BF;line-height:1.7;max-width:60ch;
 
 /* footer */
 .foot{position:relative;z-index:2;background:var(--ink);padding:clamp(110px,14vw,230px) 0 44px}
-.foot-logo{display:block;width:min(100%,1080px);height:auto;margin:0 0 clamp(48px,6vw,96px);color:var(--bone)}
+.foot-logo{overflow:visible;display:block;width:min(100%,1080px);height:auto;margin:0 0 clamp(48px,6vw,96px);color:var(--bone)}
 .foot-word{font-size:clamp(90px,25vw,420px);font-weight:200;letter-spacing:-.06em;line-height:.8;margin:0 0 clamp(48px,6vw,96px) -.03em;color:var(--bone);overflow:hidden;padding-bottom:.1em}
 .foot-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
 .foot nav{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:16px}
