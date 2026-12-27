@@ -36,3 +36,13 @@ six-tile live 3D grid of what we film (`js/worlds.js`).
 - **What is real.** Logistics and industry use real flights over Mumbai roads, rail and
   industrial areas, not a client's yard or plant. Corporate and future include CGI, and
   the captions say so. Replace with real yard and plant shoots when they exist.
+
+## Client preview
+
+https://vizclix-preview.vercel.app/ shows this branch with its film media. It is
+unlisted (noindex header and meta tag) but has no password, so anyone with the link can
+open it. The enquiry form and analytics are off. It is a separate upload: a push here
+does not update it, and nothing on it reaches www.vizclix.com.
+
+After approval: clear the list at the top, open a pull request to `main`, and take the
+preview down once the new site is live.
