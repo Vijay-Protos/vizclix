@@ -40,7 +40,7 @@ six-tile live 3D grid of what we film (`js/worlds.js`).
 ## Animated logo
 
 `js/logo.js`: the X flies in as a drone, lights the letters and lands as the last one, then
-the logo moves into the header (about 3 s; about 2 s on a repeat visit in the same tab; any
+the logo moves into the header (about 4.5 s; about 3 s on a repeat visit in the same tab; any
 click, key, scroll or touch skips ahead). It replays in the footer, and the header X spins on
 hover. Off when motion is off. The 3D scene now builds after the logo, so first paint of the
 3D city is later than on the live site: measure mobile speed again before launch. The build

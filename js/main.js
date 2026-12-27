@@ -57,12 +57,12 @@ if (!reduce) {
   let seen = false;
   try { seen = !!sessionStorage.getItem('vc-logo'); sessionStorage.setItem('vc-logo', '1'); } catch (_) { /* storage unavailable */ }
   opening = playOpening({ loader, svg: $('.loader-logo'), target: headLogo, ready: () => shown >= 100, onLeave: finishLoader, onDone: () => setTimeout(openDone, 450),   // let the headline finish rising
-    speed: seen ? 1.6 : 1 });
+    speed: seen ? 1.5 : 1 });
   playOnView($('.foot-logo'));
 }
 requestAnimationFrame(loaderTick);
 document.fonts.ready.then(() => { steps.fonts = true; layout(); });
-setTimeout(() => (opening ? opening.end() : finishLoader()), 5500); // never trap a visitor behind the loader
+setTimeout(() => (opening ? opening.end() : finishLoader()), 8000); // never trap a visitor behind the loader
 
 /* ---------- text helpers ---------- */
 function splitHeading(el) {

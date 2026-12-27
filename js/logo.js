@@ -8,10 +8,12 @@ const seg = (t, a, b) => clamp((t - a) / (b - a));
 const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const out = (x) => 1 - Math.pow(1 - x, 3);
 const mix = (a, b, t) => a + (b - a) * t;
-const back = (x) => 1 + 2.1 * Math.pow(x - 1, 3) + 1.1 * Math.pow(x - 1, 2);   // settles past, then home
+const glide = (x) => x + x * x - x * x * x;                 // arrives already flying, brakes to a full stop
+const swell = (x) => Math.sin(x * Math.PI) ** 2;           // up and back with no jolt at either end
 const X = 419.6, Y = 142.5;                                 // centre of the X
 const TIPS = [[-23, -27], [23, -27], [-23, 27], [23, 27]];  // its four arm ends
-export const LANDED = 1750;                                 // ms: the logo is complete
+export const LANDED = 1750;                                 // the logo is complete (story time, see PACE)
+const PACE = 0.64;                                          // story time per real ms: lower is slower
 let uid = 0;
 
 function el(name, attrs, parent) {
@@ -44,12 +46,12 @@ export function hoverLogo(svg) { xGroup([...svg.querySelectorAll('path')].slice(
 
 // where the aircraft is at a given moment
 function pose(t) {
-  const u = seg(t, 0, 1420), go = 0.5 * u + 0.5 * inOut(u), land = seg(t, 1080, 1700), l = inOut(land);
-  const x = mix(-40, X, go) + Math.sin(land * Math.PI) * 7;
+  const go = glide(seg(t, 0, 1560)), land = seg(t, 1080, 1700), l = inOut(land);
+  const x = mix(-40, X, go) + swell(land) * 5;
   return {
     x, y: mix(mix(40, 92, out(seg(t, 0, 620))), Y, l) + Math.sin(t / 130) * 1.6 * (1 - l),
-    size: mix(mix(1.75, 0.8, out(seg(t, 0, 900))), 1, l) * (1 + 0.09 * Math.sin(seg(t, 1580, 1900) * Math.PI)),
-    flat: mix(0.36, 1, back(land)), tilt: mix(13, 0, inOut(seg(t, 850, 1450))), yaw: mix(-200, 0, out(seg(t, 0, 1700))),
+    size: mix(mix(1.75, 0.8, out(seg(t, 0, 900))), 1, l) * (1 + 0.07 * swell(seg(t, 1560, 2060))),
+    flat: mix(0.36, 1, l) + 0.05 * swell(seg(t, 1450, 1900)), tilt: mix(13, 0, inOut(seg(t, 850, 1450))), yaw: mix(-200, 0, out(seg(t, 0, 1700))),
   };
 }
 
@@ -123,7 +125,7 @@ export function playOpening({ loader, svg, target, ready, onLeave, onDone, speed
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((n) => addEventListener(n, skip, { passive: true }));
   function frame(now) {
     if (over) return;
-    t += Math.min(last ? now - last : 0, 40) * speed;   // a slow frame delays the story, it never skips it
+    t += Math.min(last ? now - last : 0, 40) * PACE * speed;   // a slow frame delays the story, it never skips it
     last = now;
     if (t < 2400 + 40 * speed) draw(t);   // complete and still from here on
     loader.classList.toggle('landed', t > 1600);
@@ -151,7 +153,7 @@ export function playOnView(svg) {
     io.disconnect();
     let t = 0, last = 0;
     requestAnimationFrame(function frame(now) {
-      t += Math.min(last ? now - last : 0, 40); last = now;
+      t += Math.min(last ? now - last : 0, 40) * PACE; last = now;
       draw(t);
       if (t < 2500) requestAnimationFrame(frame);
     });
