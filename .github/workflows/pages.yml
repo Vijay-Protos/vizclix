@@ -1,7 +1,7 @@
-# Builds the site from the published VizClix page in Payload and publishes it
-# to GitHub Pages. Runs on every push to main, when the admin publishes
-# (repository_dispatch "cms-publish"), and by hand from the Actions tab.
-# If the CMS cannot be reached the build fails and the last good site stays up.
+# Builds the site from index.html, with its media from the Polycrayons admin and
+# the site-media release, and publishes it to GitHub Pages. Runs on every push to
+# main, when the admin publishes (repository_dispatch "cms-publish"), and by hand
+# from the Actions tab. If a download fails the last good site stays up.
 name: Build and publish
 
 on:
@@ -32,10 +32,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # A repository variable PAYLOAD_URL points the build at another CMS server.
-          # To publish index.html as written, without a CMS, remove this line.
+          # Where project media come from and enquiries go. A repository variable PAYLOAD_URL overrides it.
           PAYLOAD_URL: ${{ vars.PAYLOAD_URL || 'https://polycrayons.com' }}
-          VIZCLIX_SITE: vizclix
           # Launch switch: repository variable VIZCLIX_LAUNCH = 1 makes the site indexable on www.vizclix.com. Unset = still noindex.
           VIZCLIX_LAUNCH: ${{ vars.VIZCLIX_LAUNCH }}
           # Google Analytics 4 measurement ID (public). A repository variable GA4_MEASUREMENT_ID overrides it.

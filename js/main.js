@@ -1,5 +1,7 @@
 // VizClix — page choreography. One damped scroll value drives the 3D world and every scroll-linked text.
 import { track } from './analytics.js';
+import { mountFilms } from './films.js';
+import { playOpening, playOnView, hoverLogo } from './logo.js';
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -27,25 +29,38 @@ const loader = $('#loader'), loaderN = $('#loader-n'), loaderBar = $('#loader-ba
 const steps = { fonts: false };
 let shown = 0, loaderDone = false;
 const minShow = performance.now() + 500;
+// the 3D scenes are heavy to build, so they start only once the logo has finished moving
+let openDone; const opened = new Promise((r) => { openDone = r; });
+let opening = null;
 function loaderTick() {
   const goal = Object.values(steps).filter(Boolean).length / Object.keys(steps).length * 100;
   shown += (goal - shown) * 0.2;
   if (goal === 100 && shown > 99.2) shown = 100;
   loaderN.textContent = String(Math.round(shown)).padStart(3, '0');
   loaderBar.style.width = shown + '%';
-  if (shown >= 100 && performance.now() > minShow) return finishLoader();
-  if (!loaderDone) requestAnimationFrame(loaderTick);
+  if (shown >= 100 && !opening && performance.now() > minShow) return finishLoader();
+  if (shown < 100 && !loaderDone) requestAnimationFrame(loaderTick);
 }
 let introAt = 0;
 function finishLoader() {
   if (loaderDone) return;
   loaderDone = true;
-  loader.classList.add('done');
+  if (!opening) { loader.classList.add('done'); openDone(); }
   setTimeout(() => root.classList.add('ready'), 150);
+}
+const headLogo = $('.brand-logo');
+hoverLogo(headLogo);
+if (!reduce) {
+  // the full opening once per visit; quicker when the page is opened again in the same tab
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('vc-logo'); sessionStorage.setItem('vc-logo', '1'); } catch (_) { /* storage unavailable */ }
+  opening = playOpening({ loader, svg: $('.loader-logo'), target: headLogo, ready: () => shown >= 100, onLeave: finishLoader, onDone: () => setTimeout(openDone, 450),   // let the headline finish rising
+    speed: seen ? 1.5 : 1 });
+  playOnView($('.foot-logo'));
 }
 requestAnimationFrame(loaderTick);
 document.fonts.ready.then(() => { steps.fonts = true; layout(); });
-setTimeout(finishLoader, 4000); // never trap a visitor behind the loader
+setTimeout(() => (opening ? opening.end() : finishLoader()), 8000); // never trap a visitor behind the loader
 
 /* ---------- text helpers ---------- */
 function splitHeading(el) {
@@ -142,6 +157,18 @@ $$('[data-motion-toggle]').forEach((b) => {
   b.addEventListener('click', () => setMotion(reduce));
 });
 
+/* ---------- hero: what the drone is filming now ---------- */
+const nowWord = $('#now-word');
+if (nowWord && !reduce) {
+  const words = nowWord.dataset.words.split('|');
+  let k = 0;
+  setInterval(() => {
+    if (document.hidden || scrollY > innerHeight) return;
+    nowWord.classList.add('out');
+    setTimeout(() => { nowWord.textContent = words[k = (k + 1) % words.length]; nowWord.classList.remove('out'); }, 320);
+  }, 2400);
+}
+
 /* ---------- contact: two audiences ---------- */
 const pathInputs = $$('input[name="path"]');
 const sendLabel = $('[data-send-label]');
@@ -160,7 +187,7 @@ function applyPath() {
       else f.removeAttribute('required');
     });
   });
-  if (sendLabel) sendLabel.textContent = picked === 'operator' ? 'Apply to the Network' : 'Send Enquiry';
+  if (sendLabel) sendLabel.textContent = picked === 'operator' ? 'Apply to the Network' : 'Send the Brief';
 }
 pathInputs.forEach((i) => i.addEventListener('change', applyPath));
 applyPath();
@@ -180,10 +207,11 @@ function openEnquiry(path) {
   enquiry.showModal();
   track('enquiry_open', { enquiry_path: path === 'operator' ? 'operator' : 'shoot' });
 }
-enquiry.addEventListener('close', () => { if (lenis) lenis.start(); });
+enquiry.addEventListener('close', () => { if (lenis && !$('#film').open && !$('#fly').open) lenis.start(); });
 $$('[data-enquire]').forEach((a) => a.addEventListener('click', (e) => {
   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
+  if (a.dataset.film) $('#f-type').value = a.dataset.film;      // a world tile picks its own film type
   openEnquiry(a.dataset.enquire);
 }));
 $$('[data-enquiry-close]', enquiry).forEach((b) => b.addEventListener('click', () => enquiry.close()));
@@ -198,7 +226,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   form.classList.add('tried');
   if (!form.checkValidity()) { $(':invalid', form)?.focus(); status.textContent = 'Please check the highlighted fields.'; return; }
-  if (!endpoint) { status.textContent = 'Enquiries are not connected on this copy of the site. Please write to info@vizclix.com.'; return; }
+  if (!endpoint) { status.textContent = 'Enquiries are not connected on this copy of the site. Please write to info@polycrayons.com.'; return; }
   const body = new URLSearchParams(new FormData(form));
   body.set('startedAt', String(startedAt));
   sendBtn.disabled = true; sendLabel.textContent = 'Sending…'; status.textContent = '';
@@ -218,10 +246,10 @@ form.addEventListener('submit', async (e) => {
       if (m) m.textContent = msg;
       wrap.classList.add('server-err');
     }
-    status.textContent = out.message || 'That did not go through. Please try again, or write to info@vizclix.com.';
+    status.textContent = out.message || 'That did not go through. Please try again, or write to info@polycrayons.com.';
     $('.server-err input, .server-err textarea, .server-err select', form)?.focus();
   } catch {
-    status.textContent = 'Could not reach us. Check the connection and try again, or write to info@vizclix.com.';
+    status.textContent = 'Could not reach us. Check the connection and try again, or write to info@polycrayons.com.';
   } finally {
     sendBtn.disabled = false; applyPath();
   }
@@ -247,7 +275,7 @@ document.addEventListener('click', (e) => {
 /* ---------- layout metrics + timeline ---------- */
 const intro = $('#intro'), flight = $('#flight');
 const chapters = $$('.chapter');
-const hudAlt = $('#hud-alt'), hudDist = $('#hud-dist'), railFill = $('#rail-fill'), shutter = $('#shutter');
+const hudAlt = $('#hud-alt'), hudDist = $('#hud-dist');
 const canvas = $('#gl');
 const light = $('#perspective'), lightLast = $('#process');
 const progress = $('#progress-fill');
@@ -362,7 +390,7 @@ function measureEscort() {
     for (let n; (n = tw.nextNode());) rects(n).forEach((r) => add(r, 3));
     // logo cells count whole: the lazy logos inside measure 0x0 until they load
     if (!phone) $$('.bigword', s).forEach((el) => add(el.getBoundingClientRect(), 3));
-    $$('img,svg,.card,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
+    $$('img,svg,.card,.world,.reel,.cmp-stage,.cmp-tabs button,.also li,.slot,.logos li,.cta-solid,.chip span,.cities li,input,select,textarea', s).forEach((el) => add(el.getBoundingClientRect(), 1));
   }
   // the case-study image is sticky, so it can be anywhere down its column
   const shot = $('.study-shot');
@@ -381,7 +409,7 @@ function measureEscort() {
     for (const o of obs) if (o[0] < r && o[2] > l && o[1] < b && o[3] > t) return false;
     return true;
   };
-  docks = $$('.sec-head .h2, .more .link-arrow, .study-block .link-arrow, .contact-actions .cta').map((el) => {
+  docks = $$('.sec-head .h2, .more .link-arrow:not(.fly-open), .study-block .link-arrow, .contact-actions .cta').map((el) => {
     const lines = (el.matches('.h2') ? rects(el) : [el.getBoundingClientRect()])
       .filter((r) => r.width > 1).map((r) => [r.left, r.top + sy, r.right, r.bottom + sy]);
     if (!lines.length) return null;
@@ -575,7 +603,7 @@ function lightMix(y) {
   const left = (lightBottom - y) / vh;        // 0 as the block's bottom clears the top of the screen
   return smooth(Math.min(clamp((entered - 0.3) / 0.38), clamp((left - 0.04) / 0.26)));
 }
-const windows = [[0.03, 0.34, false], [0.38, 0.68, false], [0.72, 1.0, true]];
+const windows = [[0.12, 0.9, true]];   // one chapter, held as the section leaves
 function chapterOpacity(f, [a, b, hold]) {
   const x = (f - a) / (b - a);
   const inn = smooth(clamp(x / 0.22));
@@ -611,17 +639,7 @@ function updateDom(T, y) {
   const alt = String(Math.round(lerp(118, 64, inFlight))).padStart(3, '0'), dist = String(Math.round(lerp(640, 0, inFlight))).padStart(3, '0');
   if (hudAlt.textContent !== alt) hudAlt.textContent = alt;
   if (hudDist.textContent !== dist) hudDist.textContent = dist;
-  railFill.style.transform = `scaleY(${inFlight.toFixed(3)})`;
-  // the click
-  if (f > 0.94 && !fired) { fired = true; fireShutter(); } else if (f < 0.88) fired = false;
 }
-let fired = false;
-function fireShutter() {
-  if (reduce) return;
-  if (sound) sound.click();
-  shutter.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.1 }, { opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' });
-}
-
 /* ---------- sound: off until asked for ---------- */
 const soundBtn = $('#sound-btn');
 let sound = null, soundP = null, audioCtx = null;
@@ -716,7 +734,7 @@ const night = (() => {
   let api = null, failed = false;
   // started only once the first screen has painted and the browser is idle, so building the city
   // never competes with the headline and the quote button for the first second
-  const start = () => import('./night.js')
+  const start = () => opened.then(() => import('./night.js'))
     .then(({ createNight }) => { api = createNight(plateEl, { reduce, small }); })
     .catch(() => { failed = true; });
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
@@ -734,10 +752,15 @@ const night = (() => {
 let world = null, drone = null, lastDock = null;
 async function boot3D() {
   try {
+    // downloaded during the logo, run only after it; the build lists its own bundled files in <meta name="scene-files">
+    const built = document.querySelector('meta[name="scene-files"]')?.content;
+    for (const u of built ? built.split(' ') : ['vendor/three/three.module.min.js', 'js/drone.js', 'js/scene.js']) {
+      const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = u; document.head.appendChild(l);
+    }
+    await opened;
     const probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
-    const THREE = await import('three');
-    const [{ buildDrone }, { createWorld }] = await Promise.all([import('./drone.js'), import('./scene.js')]);
+    const [THREE, { buildDrone }, { createWorld }] = await Promise.all([import('three'), import('./drone.js'), import('./scene.js')]);
     drone = buildDrone(THREE);
     const saveData = (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) || false;
     const quality = small
@@ -800,6 +823,14 @@ mountGround($('#contact .ground'), {
 whenNear($('#process .plan'), () => import('./backdrops.js').then((m) => m.flightPlan($('#process'), $('#process .plan'), { reduce })));
 whenNear($('#partner .map'), () => import('./backdrops.js').then((m) => m.cityNetwork($('#partner'), $('#partner .map'), { reduce })));
 
+// What We Film: six live miniature worlds behind the grid
+let worldsLayer = null, covered = false, coverT = 0;
+whenNear($('#worlds'), () => import('./worlds.js').then((w) => (worldsLayer = w.createWorlds($('#worlds'), $$('.world'), { reduce, small }))));
+// while a film page or the flight covers the page, the page behind it stops scrolling, then stops drawing
+mountFilms({ reduce, small, worlds: () => worldsLayer,
+  pause() { if (lenis) lenis.stop(); clearTimeout(coverT); coverT = setTimeout(() => { covered = true; }, 1800); },
+  resume() { clearTimeout(coverT); covered = false; if (lenis) lenis.start(); } });
+
 /* ---------- sky layer and shadow, behind and under the drone once it flies in front ---------- */
 const skyEl = $('#sky'), shadowEl = $('#drone-shadow');
 function paintSky([top, mid, foot], d) {
@@ -817,6 +848,7 @@ function paintSky([top, mid, foot], d) {
 let cur = scrollY, last = performance.now(), time = 0, frames = 0, slow = 0, dprDropped = false, landed = false;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  if (covered) { requestAnimationFrame(loop); return; }
   if (lenis) lenis.raf(now);
   const y = scrollY;
   // Lenis already smooths the scroll; this only softens touch flicks and jumps
