@@ -9,7 +9,16 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function mountFilms({ reduce, small, worlds, pause, resume }) {
-  const load = (v) => { if (!v.src && v.dataset.src) v.src = v.dataset.src; return v; };
+  const cover = (v) => { if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster; };
+  const load = (v) => { cover(v); if (!v.src && v.dataset.src) v.src = v.dataset.src; return v; };
+  // cover pictures wait until their section is a screen or so away, so they never compete with the opening
+  const near = (target, videos) => {
+    if (!target) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); videos.forEach(cover); } }, { rootMargin: '150% 0px' });
+    io.observe(target);
+  };
+  near($('#reel'), $$('#reel video'));
+  near($('.worlds'), $$('#film video'));
 
   /* ---------- showreel ---------- */
   const reel = $('#reel');

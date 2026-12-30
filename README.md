@@ -1,20 +1,14 @@
-# VizClix — landing page prototype
+# VizClix — landing page
 
-Aerial photography and film for real estate. A new business stream of
+Drone films for real estate, brands and industry. A business stream of
 [Polycrayons](https://www.polycrayons.com).
 
-Live preview: https://vijay-protos.github.io/vizclix/
+Live: https://www.vizclix.com/
 
 ## What this is
-A working front-end prototype. The signature moment is a real-time 3D drone
-(Three.js) flown by a single scroll-driven timeline: it flies the property in
-the opening sequence, then escorts the reader down the page and lands at the
-enquiry form.
-
-## Status
-Prototype. Business facts on the page are marked `[ to confirm ]` and the
-enquiry form is not wired to a backend. Project imagery is Polycrayons studio
-work, shown until VizClix shoots are delivered.
+The live one-page site at https://www.vizclix.com/. A real-time 3D drone (Three.js) opens the page and
+flies down it, six live miniature worlds show what we film, and each one opens its own film page
+(`#film-logistics`, `#film-industry`, `#film-corporate`, `#film-estate`, `#film-ad`, `#film-future`).
 
 ## Running locally
     python3 -m http.server 8765
@@ -23,8 +17,8 @@ work, shown until VizClix shoots are delivered.
 ES modules need HTTP; opening the file directly will not work.
 
 ## Layout
-    index.html          markup, and the copy used when built without the CMS
-    tools/cms/build.mjs fills the page from the CMS at build time
+    index.html          the page: words and structure
+    tools/cms/build.mjs builds _site/: media, scripts, launch settings
     css/site.css        tokens and layout
     js/main.js          scroll timeline, loader, motion preference
     js/scene.js         3D world, camera rig, section stations
@@ -32,6 +26,10 @@ ES modules need HTTP; opening the file directly will not work.
     js/cubes.js         the cube ground (Perspective, Let's Talk)
     js/backdrops.js     the flight plan (Process) and city network (Fly With Us)
     js/drone.js         procedural drone model
+    js/logo.js          animated wordmark: opening, footer replay, header hover
+    js/worlds.js        the six miniature film worlds (What We Film)
+    js/films.js         showreel, raw-to-final slider, film pages
+    js/flight.js        "Fly it yourself", loaded only when opened
     vendor/three/       Three.js r186 runtime (MIT), minified with esbuild 0.28.2
     assets/work/        project imagery
     assets/feed/        drone camera-feed clips (stock placeholders)
@@ -39,18 +37,22 @@ ES modules need HTTP; opening the file directly will not work.
     vendor/lenis/       Lenis 1.3.26 smooth scrolling (MIT)
 
 ## Content
-Every word, list and image is edited in the Polycrayons admin (polycrayons.com/admin,
-site **VizClix** in the sidebar selector, then **VizClix Page**). Publishing there
-triggers `.github/workflows/pages.yml`, which runs the build and publishes to Pages.
+Words and structure are edited in `index.html`. The **VizClix Page** fields in the Polycrayons admin
+belong to the first version of the site and no longer change what visitors see.
 
     PAYLOAD_URL=https://polycrayons.com npm run build   # writes _site/
 
-`tools/cms/build.mjs` fills `index.html` with the published content and downloads
-its media into `_site/assets/cms/`, so visitors never load from the CMS. It stops
-if an element it expects is missing, and if the CMS cannot be reached the last
-good site stays up. Without `PAYLOAD_URL` it publishes `index.html` as written, so
-the site does not depend on the CMS; change the structure in `index.html`, the
-words in the admin.
+`tools/cms/build.mjs` brings in the two kinds of media that are not in git:
+
+- **Project media** (`assets/cms/`): downloaded by file name from the VizClix media library in the admin.
+  Do not delete or rename those files there.
+- **Film media** (`assets/films/`): downloaded from this repository's `site-media-1` release and checked
+  against the checksum in the build. For new films, upload a new archive to a new release and change
+  both lines at the top of the build.
+
+It also connects the enquiry popup, which posts to the Polycrayons admin (**VizClix Enquiries**). If a
+file is missing or a download fails the build stops and the last good site stays up.
+`.github/workflows/pages.yml` runs it on every push to `main`.
 
 ## Analytics
 Google Analytics 4 (measurement ID `G-L96FZ07QV4`, public by design) loads after the page has

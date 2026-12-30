@@ -14,9 +14,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const pref = (() => { try { return localStorage.getItem('vc-motion'); } catch (_) { return null; } })();
 const osReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const forced = /[?&]motion\b/.test(location.search);
-// CONCEPT PREVIEW ONLY: motion is on unless switched off in the footer, so the design is reviewed as
-// intended. Before launch restore: pref === 'off' || (osReduce && pref !== 'on')
-const reduce = !forced && pref === 'off';
+const reduce = !forced && (pref === 'off' || (osReduce && pref !== 'on'));
 if (reduce) root.classList.add('reduced');
 const small = innerWidth < 860 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 // Lenis smooths wheel and keyboard scrolling, so the timeline and the docked drone move as one
@@ -228,7 +226,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   form.classList.add('tried');
   if (!form.checkValidity()) { $(':invalid', form)?.focus(); status.textContent = 'Please check the highlighted fields.'; return; }
-  if (!endpoint) { status.textContent = 'Enquiries are not connected on this copy of the site. Please write to info@vizclix.com.'; return; }
+  if (!endpoint) { status.textContent = 'Enquiries are not connected on this copy of the site. Please write to info@polycrayons.com.'; return; }
   const body = new URLSearchParams(new FormData(form));
   body.set('startedAt', String(startedAt));
   sendBtn.disabled = true; sendLabel.textContent = 'Sending…'; status.textContent = '';
@@ -248,10 +246,10 @@ form.addEventListener('submit', async (e) => {
       if (m) m.textContent = msg;
       wrap.classList.add('server-err');
     }
-    status.textContent = out.message || 'That did not go through. Please try again, or write to info@vizclix.com.';
+    status.textContent = out.message || 'That did not go through. Please try again, or write to info@polycrayons.com.';
     $('.server-err input, .server-err textarea, .server-err select', form)?.focus();
   } catch {
-    status.textContent = 'Could not reach us. Check the connection and try again, or write to info@vizclix.com.';
+    status.textContent = 'Could not reach us. Check the connection and try again, or write to info@polycrayons.com.';
   } finally {
     sendBtn.disabled = false; applyPath();
   }
@@ -754,9 +752,10 @@ const night = (() => {
 let world = null, drone = null, lastDock = null;
 async function boot3D() {
   try {
-    // downloaded during the logo, run only after it
-    for (const u of ['../vendor/three/three.module.min.js', './drone.js', './scene.js']) {
-      const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.appendChild(l);
+    // downloaded during the logo, run only after it; the build lists its own bundled files in <meta name="scene-files">
+    const built = document.querySelector('meta[name="scene-files"]')?.content;
+    for (const u of built ? built.split(' ') : ['vendor/three/three.module.min.js', 'js/drone.js', 'js/scene.js']) {
+      const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = u; document.head.appendChild(l);
     }
     await opened;
     const probe = document.createElement('canvas');
